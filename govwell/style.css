@@ -143,3 +143,68 @@ details.fold summary::-webkit-details-marker{display:none}
 details.fold summary::before{content:"▸";display:inline-block;width:1.1em;color:var(--accent);transition:transform .15s}
 details.fold[open] summary::before{transform:rotate(90deg)}
 details.fold[open] summary{margin-bottom:10px}
+
+/* flow diagram */
+.flowmap{position:relative;padding-right:56px;margin-top:14px}
+.inputs{background:var(--accent-soft);border:1px dashed var(--accent);border-radius:14px;padding:14px 16px}
+.inlabel{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.inputs .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.inputs .chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:14px}
+.conn{display:flex;justify-content:center;gap:22px;padding:6px 0;font-size:13px;color:var(--muted)}
+.conn .dn{color:var(--accent);font-weight:700}
+.conn .up{color:var(--gold)}
+.node{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.node .num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--accent);color:var(--card);font-weight:700;display:flex;align-items:center;justify-content:center}
+.nbody{flex:1;min-width:0}
+.nbody h3{margin:2px 0 2px;font-size:20px}
+.nbody p{margin:4px 0;font-size:15px;line-height:1.55}
+.nbody .q{color:var(--muted);font-style:italic}
+.nbody .ex,.step .ex{font-weight:600;font-size:14px}
+.cycle{list-style:none;counter-reset:c;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.step{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 11px;font-size:13.5px;line-height:1.45;display:flex;flex-direction:column;gap:5px}
+.step b{font-size:14px}
+.step span{color:var(--muted)}
+.step:not(:last-child)::after{content:"\2192";position:absolute;right:-18px;top:18px;color:var(--accent);font-weight:700;font-size:16px}
+.fork{font-style:normal;font-size:12.5px}
+.fork i{font-style:normal;font-weight:700;padding:1px 7px;border-radius:999px}
+.fork .park{background:var(--warm-soft);color:var(--warm)}
+.fork .go{background:var(--accent-soft);color:var(--accent)}
+.loopback{margin-top:10px;border:1px dashed var(--gold);border-top:0;border-radius:0 0 12px 12px;padding:6px 10px;text-align:center;font-size:13.5px;color:var(--gold);background:var(--gold-soft)}
+.rail{position:absolute;right:8px;top:90px;bottom:30px;width:30px;border-right:2px dashed var(--gold)}
+.rail::before{content:"";position:absolute;right:-7px;top:-4px;border:6px solid transparent;border-bottom:10px solid var(--gold);border-top:0}
+.rail span{position:absolute;right:6px;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:right center;white-space:nowrap;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.04em;text-transform:uppercase}
+@media (max-width:860px){.cycle{grid-template-columns:1fr 1fr}.step::after{display:none}.flowmap{padding-right:0}.rail{display:none}}
+
+/* single-card diagram */
+.dgcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 10px;margin-top:12px}
+.dg{display:block;width:100%;max-width:760px;max-height:72vh;margin:0 auto;font-family:inherit}
+.dg .b rect{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+.dg .b.top rect{stroke:var(--accent)}
+.dg .b.cyc rect{stroke:var(--gold);fill:var(--card)}
+.dg .t{font-size:15px;font-weight:650;fill:var(--ink)}
+.dg .s{font-size:12.5px;fill:var(--muted)}
+.dg a .s{fill:var(--accent);font-weight:600}
+.dg a:hover rect{stroke-width:2.2}
+.dg .ar{stroke:var(--muted);stroke-width:1.3}
+.dg .ar.fb{stroke:var(--gold)}
+.dg marker path{fill:var(--muted)}
+.dg .lbl{font-size:12px;fill:var(--muted)}
+.dg .fbt{fill:var(--gold)}
+.dg .ring{fill:none;stroke:var(--gold);stroke-width:1.4;stroke-dasharray:5 5}
+.dg .chev{fill:none;stroke:var(--gold);stroke-width:1.8}
+.dg .ct{font-size:14px;font-weight:650;fill:var(--gold)}
+.dgnote{font-size:13px;color:var(--muted);text-align:center;margin:6px 0 0}
+.dg marker path.g{fill:var(--gold)}
+.dg .in{font-size:13.5px;font-weight:650;fill:var(--ink)}
+.dg .ar.inl{stroke:var(--muted)}
+.dg .b.park rect{fill:var(--card);stroke:var(--muted);stroke-dasharray:4 3}
+.dg .t.sm{font-size:13.5px;font-weight:600;fill:var(--muted)}
+/* funnel */
+.dg .frame{fill:none;stroke:var(--muted);stroke-width:1.3;stroke-dasharray:6 5}
+.dg .tz path{fill:var(--gold);stroke:none}
+.dg .tz.z1 path{fill-opacity:.16}.dg .tz.z2 path{fill-opacity:.30}.dg .tz.z3 path{fill-opacity:.46}
+.dg a:hover .tz path{fill-opacity:.55}
+.dg .ar.ai{stroke-dasharray:4 4}
+.dg .gate{fill:var(--warm)}
+.dg .fbline{fill:none;stroke:var(--gold);stroke-width:1.4;stroke-dasharray:5 4}
+.dg .evline{fill:none;stroke:var(--gold);stroke-width:1.8}
